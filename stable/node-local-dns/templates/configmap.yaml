@@ -14,6 +14,9 @@ metadata:
   {{- end }}
 data:
   Corefile: |
+    {{- if and .Values.config.extraServerBlocks (not .Values.config.customConfig) }}
+    {{- .Values.config.extraServerBlocks | nindent 4 -}}
+    {{ end }}
     {{- if .Values.config.customConfig -}}
     {{- tpl .Values.config.customConfig . | nindent 4}}
     {{- else }}
@@ -127,6 +130,3 @@ data:
     {{- end }}
         }
     {{- end }}
-    {{- if and .Values.config.extraServerBlocks (not .Values.config.customConfig) }}
-    {{- .Values.config.extraServerBlocks | nindent 4 -}}
-    {{ end }}
